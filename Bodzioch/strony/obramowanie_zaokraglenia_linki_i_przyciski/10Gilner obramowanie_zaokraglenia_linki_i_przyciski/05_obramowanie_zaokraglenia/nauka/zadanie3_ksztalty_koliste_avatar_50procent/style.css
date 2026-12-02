@@ -1,0 +1,24 @@
+.awatar-kolisty{
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid #0284c7;
+    margin-bottom: 15px;
+}
+.odznaka-pigulka{
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 999999px;
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    font-weight: bold;
+    font-size: 13px;
+}
+.wizytowka-profilu{
+    width: 260px;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+}

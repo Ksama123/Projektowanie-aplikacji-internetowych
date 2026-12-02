@@ -1,0 +1,11 @@
+/* Wpisz reguły w tym pliku. */
+nav a{
+    display: block;
+    border: 1px solid #1e4d7b;
+    color: #1e4d7b;
+    text-decoration: none;
+    padding: 8px;
+}
+nav a:hover{
+    color: #c9a227;
+}

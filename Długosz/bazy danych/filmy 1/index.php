@@ -1,3 +1,6 @@
+<?php
+require "./connect.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,63 +10,52 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <?php
-    $serwer = "127.0.0.1";   
-    $user = "root";
-    $password = "";
-    $dbname = "4ti_g2_filmy";
-    $conn = mysqli_connect($serwer,$user,$password,$dbname);
-    ?>
-    <form action="#">
-        <label for="gatunek">Wybierz Gatunek</label>
-        <select name="gatunek" id="gatunek">
-            <option>Wszystkie</option>
+
+    <form action="#" method="post">
+        <label for="film">Wybierz film</label>
+        <select name="film" id="film">
             <?php
-            $sql = "SELECT DISTINCT filmy.Gatunek FROM filmy ORDER BY filmy.Gatunek;";
-            $result = mysqli_query($conn,$sql);
+            $sql = "SELECT DISTINCT filmy.Tytul, filmy.ID_filmu FROM filmy ORDER BY filmy.Tytul;";
+            $result = mysqli_query($conn, $sql);
             while($row = mysqli_fetch_assoc($result)){
-                if(isset($_GET['gatunek']) && $row['Gatunek'] == $_GET['gatunek'])
-                    echo "<option selected value=\"{$row['Gatunek']}\">";
-                else
-                    echo "<option value=\"{$row['Gatunek']}\">";
-                echo $row['Gatunek'];
-                echo "</option>\n";
+                echo "<option value=\"{$row['ID_filmu']}\">{$row['Tytul']}</option>\n";
             }
             ?>
         </select>
-        <input type="submit" value="Wybierz gatunek">
+        <label for="klient">Klient</label>
+        <select name="klient" id="klient">
+            <?php
+            $sql = "SELECT DISTINCT * FROM klienci ORDER BY klienci.Imie,klienci.Nazwisko;";
+            $result = mysqli_query($conn, $sql);
+            while($row = mysqli_fetch_assoc($result)){
+                echo "<option value=\"{$row['Pesel']}\">{$row['Imie']} {$row['Nazwisko']}</option>\n";
+            }
+            ?>
+        </select>
+        <input type="submit" value="Wypożycz">
     </form>
     <hr>
     <?php
-    if(isset($_GET['gatunek']) && $_GET['gatunek'] !="Wszystkie"){
-        $gatunek = $_GET['gatunek'];
-        $sql = "SELECT filmy.Tytul, filmy.Gatunek, COUNT(wypozyczenia.ID_wyp), SUM(filmy.Cena_w_zl) FROM filmy INNER JOIN wypozyczenia ON filmy.ID_filmu = wypozyczenia.ID_filmu WHERE filmy.Gatunek = '$gatunek' GROUP BY filmy.ID_filmu ORDER BY SUM(filmy.Cena_w_zl) DESC;";
-        
-    }else{
-        $sql = "SELECT filmy.Tytul, filmy.Gatunek, COUNT(wypozyczenia.ID_wyp), SUM(filmy.Cena_w_zl) FROM filmy INNER JOIN wypozyczenia ON filmy.ID_filmu = wypozyczenia.ID_filmu GROUP BY filmy.ID_filmu ORDER BY SUM(filmy.Cena_w_zl) DESC;";
-    }
-    if(isset($gatunek)){
-        echo "<h1>Gatunek filmu: $gatunek</h1>\n";
-    }
-    $result = mysqli_query($conn,$sql);
+    if(isset($_POST['film'])){
+    $wybrany_film = $_POST['film'];
+    $wybrany_klient = $_POST['klient'];
+    $dzis = date("Y-m-d");
+    $sql = "INSERT INTO wypozyczenia VALUES (NULL, '$dzis', '$wybrany_film', '$wybrany_klient')";
+    mysqli_query($conn, $sql);
+}
+    $sql = "SELECT wypozyczenia.Data_wyp, filmy.Tytul, klienci.Imie, klienci.Nazwisko, filmy.Cena_w_zl FROM wypozyczenia INNER JOIN klienci ON klienci.Pesel = wypozyczenia.Pesel INNER JOIN filmy ON filmy.ID_filmu = wypozyczenia.ID_filmu ORDER BY wypozyczenia.Data_wyp DESC;";
+    $result = mysqli_query($conn, $sql);
     if(mysqli_num_rows($result)==0)
         echo "Brak danych";
     else{
         echo "<table>\n";
-        if(isset($gatunek)){
-            echo "<tr><th>Tytuł</th><th>Wypożyczenia</th><th>Dochód</th></tr>\n";
-        }
-        else
-            echo "<tr><th>Tytuł</th><th>Gatunek</th><th>Wypożyczenia</th><th>Dochód</th></tr>";
+        echo "<tr><th>Data wypożyczenia</th><th>Tytuł</th><th>Klient</th><th>Cena</th></tr>\n";
         while($row = mysqli_fetch_assoc($result)){
-            if(isset($gatunek))
-                echo "<tr><td>{$row['Tytul']}</td><td>{$row['COUNT(wypozyczenia.ID_wyp)']}</td><td>{$row['SUM(filmy.Cena_w_zl)']} zł</td></tr>\n";
-            else
-                echo "<tr><td>{$row['Tytul']}</td><td>{$row['Gatunek']}</td><td>{$row['COUNT(wypozyczenia.ID_wyp)']}</td><td>{$row['SUM(filmy.Cena_w_zl)']} zł</td></tr>\n";
-
+            echo "<tr><td>{$row['Data_wyp']}</td><td>{$row['Tytul']}</td><td>{$row['Imie']} {$row['Nazwisko']}</td><td>{$row['Cena_w_zl']} zł</td></tr>\n";
         }
         echo "</table>\n";
     }
+
     mysqli_close($conn);
     ?>
 </body>

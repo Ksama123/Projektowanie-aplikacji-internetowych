@@ -1,0 +1,355 @@
+Zarządzanie użytkownikami, uprawnieniami, rolami i widokami 
+
+W odpowiedzi należy przesłać jeden plik tekstowy zawierający wszystkie polecenia SQL realizujące zadania. Dla zadań 5, 13, 21  należy dodatkowo wkleić wynik wykonania wskazanych poleceń.
+
+!!!!!!!!!!!!       UWAGA        !!!!!!!
+każdą tworzona nazwę bazę, nazwę użytkownika, widoku, roli itp. poprzedzić swoim numerem dziennika
+np. gdy twój numer w dzienniku to 9
+w zadaniu 1 :
+Utwórz bazę danych o nazwie mieszalnia.
+
+wykonasz poleceniu SQL tworząc bazę 9_mieszalnia
+w zadaniu 2:
+sprzedawca -> 9_sprzedawca 
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+------------------------------------------------------------
+Zadanie 1. Utworzenie bazy danych i import danych
+------------------------------------------------------------
+
+1. Utwórz bazę danych o nazwie mieszalnia.
+CREATE DATABASE IF NOT EXISTS 10_mieszalnia;
+2. Wybierz utworzoną bazę danych.
+USE 10_mieszalnia;
+3. Zaimportuj zawartość pliku mieszalnia.sql.
+4. Sprawdź, czy po imporcie w bazie znajdują się tabele:
+   - klienci
+   - zamowienia
+------------------------------------------------------------
+Zadanie 2. Tworzenie użytkownika
+------------------------------------------------------------
+
+Utwórz użytkownika:
+
+- nazwa: sprzedawca
+- host: localhost
+- hasło: Sprzedawca123!
+CREATE USER '10_sprzedawca'@'127.0.0.1' identified BY 'Sprzedawca123!';
+
+------------------------------------------------------------
+Zadanie 3. Zmiana hasła użytkownika
+------------------------------------------------------------
+
+Zmień hasło użytkownika sprzedawca na:
+
+NoweHaslo123!
+ALTER USER '10_sprzedawca'@'127.0.0.1' identified BY 'NoweHaslo123!';
+------------------------------------------------------------
+Zadanie 4. Blokowanie i odblokowanie konta
+------------------------------------------------------------
+
+1. Zablokuj konto użytkownika sprzedawca.
+ALTER USER '10_sprzedawca'@'127.0.0.1' account lock;
+2. Odblokuj konto użytkownika sprzedawca.
+ALTER USER '10_sprzedawca'@'127.0.0.1' account unlock;
+------------------------------------------------------------
+Zadanie 5. Wyświetlenie uprawnień
+------------------------------------------------------------
+
+Wyświetl wszystkie uprawnienia przypisane użytkownikowi sprzedawca.
+
+show grants for '10_sprzedawca'@'127.0.0.1';
+
+Do odpowiedzi dołącz wynik działania polecenia.
+
+GRANT USAGE ON *.* TO `10_sprzedawca`@`127.0.0.1` IDENTIFIED BY PASSWORD '*502AC738513475E35B4B829A211D104ADF897513'
+
+------------------------------------------------------------
+Zadanie 6. Nadawanie uprawnień do bazy danych
+------------------------------------------------------------
+
+Nadaj użytkownikowi sprzedawca uprawnienia:
+
+- SELECT
+- INSERT
+- UPDATE
+
+GRANT SELECT INSERT UPDATE ON 10_mieszalnia.* TO '10_sprzedawca'@'127.0.0.1';
+
+do całej bazy danych mieszalnia.
+
+------------------------------------------------------------
+Zadanie 7. Uprawnienia do tabeli
+------------------------------------------------------------
+
+Utwórz użytkownika:
+
+- nazwa: biuro
+- host: localhost
+- hasło: Biuro123!
+
+CREATE USER '10_biuro'@'localhost' identified by 'Biuro123!';
+
+Nadaj mu wyłącznie możliwość odczytu danych z tabeli klienci.
+
+GRANT SELECT ON 10_mieszalnia.klienci TO '10_biuro'@'localhost';
+
+------------------------------------------------------------
+Zadanie 8. Uprawnienia do wybranych kolumn
+------------------------------------------------------------
+
+Użytkownik biuro ma mieć dostęp wyłącznie do kolumn:
+
+- Nazwisko
+- Imie
+
+w tabeli klienci.
+GRANT SELECT(klienci.Nazwisko, klienci.Imie) ON 10_mieszalnia.klienci TO '10_biuro'@'localhost';
+
+------------------------------------------------------------
+Zadanie 9. Odebranie uprawnień
+------------------------------------------------------------
+
+Odbierz użytkownikowi sprzedawca uprawnienie UPDATE do całej bazy danych.
+
+REVOKE UPDATE FROM '10_sprzedawca'@'127.0.0.1';
+------------------------------------------------------------
+Zadanie 10. Tworzenie widoku
+------------------------------------------------------------
+
+Utwórz widok:
+
+vw_klienci
+
+zawierający pola:
+
+- Id
+- Nazwisko
+- Imie
+
+z tabeli klienci.
+
+CREATE OR REPLACE VIEW vw_klienci AS SELECT klienci.Id, klienci.Nazwisko, klienci.Imie as "Imię" FROM klienci;
+------------------------------------------------------------
+Zadanie 11. Tworzenie drugiego widoku
+------------------------------------------------------------
+
+Utwórz widok:
+
+vw_zamowienia
+
+zawierający pola:
+
+- id
+- kod_koloru
+- pojemnosc
+- data_odbioru
+
+z tabeli zamowienia.
+
+CREATE OR REPLACE VIEW vw_zamowienia AS SELECT zamowienia.id, zamowienia.kod_koloru, zamowienia.pojemnosc, zamowienia.data_odbioru FROM zamowienia;
+
+------------------------------------------------------------
+Zadanie 12. Uprawnienia do widoku
+------------------------------------------------------------
+
+Nadaj użytkownikowi biuro uprawnienie umożliwiające odczyt danych wyłącznie z widoku vw_klienci.
+
+GRANT SELECT ON vw_klienci TO '10_biuro'@'localhost';
+
+------------------------------------------------------------
+Zadanie 13. Zadanie łączone
+------------------------------------------------------------
+
+Utwórz użytkownika:
+
+- nazwa: kierownik
+- host: localhost
+- hasło: Kierownik123!
+
+Użytkownik powinien:
+
+- posiadać pełne prawa do bazy mieszalnia,
+- mieć możliwość tworzenia widoków,
+- mieć możliwość usuwania widoków,
+- mieć możliwość nadawania uprawnień innym użytkownikom.
+
+CREATE USER '10_kierownik'@'localhost' identified BY 'Kierownik123!';
+GRANT ALL PRIVILEGES ON 10_mieszalnia TO '10_kierownik'@'localhost' WITH GRANT OPTION;
+
+Wyświetl wszystkie uprawnienia przypisane użytkownikowi kierownik.
+
+show grants for '10_kierownik'@'localhost';
+
+Do odpowiedzi dołącz wynik działania polecenia.
+
+
+| Grants for 10_kierownik@localhost                                                                                   |
++---------------------------------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `10_kierownik`@`localhost` IDENTIFIED BY PASSWORD '*BBA3F61F692B523599FD675C2CB9891E213ABC52' |
+| GRANT ALL PRIVILEGES ON `10_mieszalnia`.`10_mieszalnia` TO `10_kierownik`@`localhost` WITH GRANT OPTION  
+
+------------------------------------------------------------
+Zadanie 14. Modyfikacja widoku
+------------------------------------------------------------
+
+Zmodyfikuj widok vw_klienci tak, aby zawierał pola:
+
+- Id
+- Nazwisko
+- Imie
+- Plec
+
+Do modyfikacji wykorzystaj polecenie CREATE OR REPLACE VIEW.
+
+CREATE OR REPLACE VIEW vw_klienci AS SELECT klienci.Id, klienci.Nazwisko, klienci.Imie, klienci.Plec FROM klienci;
+
+------------------------------------------------------------
+Zadanie 15. Wyświetlenie definicji widoku 
+------------------------------------------------------------
+
+Wyświetl definicję widoku:
+
+vw_klienci
+
+Wykorzystaj polecenie SHOW 
+
+SHOW CREATE VIEW vw_klienci;
+
+------------------------------------------------------------
+Zadanie 16. Widok z warunkiem
+------------------------------------------------------------
+
+Utwórz widok:
+
+vw_duze_zamowienia
+
+zawierający wszystkie kolumny tabeli zamowienia dla rekordów, w których pojemnosc jest większa od 5.
+
+CREATE VIEW vw_duze_zamowienia AS SELECT * FROM zamowienia WHERE zamowienia.pojemnosc > 5;
+
+------------------------------------------------------------
+Zadanie 17. Nadawanie uprawnień do wielu widoków
+------------------------------------------------------------
+
+Nadaj użytkownikowi biuro uprawnienie SELECT do widoków:
+
+- vw_klienci
+- vw_zamowienia
+- vw_duze_zamowienia
+
+GRANT SELECT ON vw_klienci TO '10_biuro'@'localhost';
+GRANT SELECT ON vw_zamowienia TO '10_biuro'@'localhost';
+GRANT SELECT ON vw_duze_zamowienia TO '10_biuro'@'localhost';
+
+------------------------------------------------------------
+Zadanie 18. Odebranie dostępu do widoku
+------------------------------------------------------------
+
+Odbierz użytkownikowi biuro uprawnienie SELECT do widoku:
+
+vw_zamowienia
+REVOKE SELECT ON vw_zamowienia FROM '10_biuro'@'localhost';
+
+------------------------------------------------------------
+Zadanie 19. Usunięcie widoku
+------------------------------------------------------------
+
+Usuń widok:
+
+vw_duze_zamowienia
+
+DROP VIEW vw_duze_zamowienia;
+
+------------------------------------------------------------
+Zadanie 20. Widok dla kierownika
+------------------------------------------------------------
+
+Utwórz widok:
+
+vw_podsumowanie_zamowien
+
+zawierający pola:
+
+- id
+- kod_koloru
+- pojemnosc
+- data_odbioru
+
+CREATE VIEW vw_podsumowanie_zamowien AS SELECT zamowienia.id, zamowienia.kod_koloru, zamowienia.pojemnosc, zamowienia.data_odbioru FROM zamowienia;
+
+Następnie nadaj użytkownikowi kierownik uprawnienie SELECT do tego widoku.
+GRANT SELECT ON vw_podsumowanie_zamowien TO '10_kierownik'@'localhost';
+
+------------------------------------------------------------
+Zadanie 21. Tworzenie i wykorzystanie roli
+------------------------------------------------------------
+
+1. Utwórz rolę:
+
+pracownik_biura
+
+CREATE role pracownik_biura;
+
+2. Nadaj tej roli uprawnienia:
+
+- SELECT do tabeli klienci
+- SELECT do widoku vw_klienci
+
+GRANT SELECT ON klienci TO pracownik_biura;
+GRANT SELECT ON vw_klienci TO pracownik_biura;
+
+3. Przypisz rolę użytkownikowi biuro.
+4. Ustaw rolę jako domyślną dla użytkownika biuro.
+5. Wyświetl uprawnienia użytkownika biuro.
+
+GRANT pracownik_biura TO '10_biuro'@'localhost';
+SET DEFAULT role pracownik_biura FOR '10_biuro'@'localhost';
+
+Do odpowiedzi dołącz wynik działania polecenia.
+
+
+MariaDB [(none)]> show grants for '10_biuro'@'localhost';
++--------------------------------------------------------------------------------+
+| Grants for 10_biuro@localhost                                                  |
++--------------------------------------------------------------------------------+
+| GRANT `pracownik_biura` TO `10_biuro`@`localhost`                              |
+| GRANT USAGE ON *.* TO `10_biuro`@`localhost`                                   |
+| GRANT SELECT ON `10_mieszalnia`.`vw_klienci` TO `10_biuro`@`localhost`         |
+| GRANT SELECT ON `10_mieszalnia`.`vw_duze_zamowienia` TO `10_biuro`@`localhost` |
+| SET DEFAULT ROLE `pracownik_biura` FOR `10_biuro`@`localhost` 
+------------------------------------------------------------
+Zadanie 22. Modyfikacja uprawnień roli
+------------------------------------------------------------
+
+Zmodyfikuj rolę pracownik_biura tak, aby dodatkowo posiadała uprawnienie:
+
+- SELECT
+
+do widoku:
+
+vw_zamowienia
+
+Następnie wyświetl uprawnienia tej roli.
+
+------------------------------------------------------------
+Zadanie 23. Odebranie uprawnień roli
+------------------------------------------------------------
+
+Odbierz roli pracownik_biura uprawnienie:
+
+SELECT
+
+do widoku:
+
+vw_zamowienia
+
+------------------------------------------------------------
+Zadanie 24. Usunięcie roli
+------------------------------------------------------------
+
+Usuń rolę:
+
+pracownik_biura
+
+Następnie sprawdź, czy użytkownik biuro nadal posiada przypisane uprawnienia wynikające z tej roli.
+

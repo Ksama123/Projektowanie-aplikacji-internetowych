@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel zleceń warsztatu mechanicznego</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Elektroniczny rejestr napraw warsztatu mechanicznego</h1>
+  </header>
+
+  <main>
+    <div class="kontener-warsztatu">
+      <section class="kolumna-zlecen">
+        <h2>Aktywne naprawy na stanowiskach</h2>
+        <ul id="lista-aktywnych" class="lista-kart">
+          <li class="karta-zlecenia">Wymiana tarcz i klocków hamulcowych — Toyota Corolla</li>
+          <li class="karta-zlecenia">Wymiana oleju silnikowego i filtrów — Skoda Octavia</li>
+          <li class="karta-zlecenia">Diagnostyka komputerowa i kasowanie błędów — Ford Focus</li>
+        </ul>
+        <button id="btn-archiwizuj" type="button" class="btn-akcja">Archiwizuj kolejne zlecenie</button>
+      </section>
+
+      <section class="kolumna-zlecen">
+        <h2>Zlecenia zarchiwizowane</h2>
+        <ul id="lista-archiwum" class="lista-kart"></ul>
+      </section>
+    </div>
+
+    <p id="status-warsztatu" class="status-informacja"></p>
+  </main>
+
+  <footer>
+    <p>System informatyczny obsługi serwisu samochodowego</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

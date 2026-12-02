@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centrum powiadomień technicznych</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Centrum powiadomień technicznych serwera</h1>
+  </header>
+
+  <main>
+    <section class="panel-alertow">
+      <div id="komunikat-alert" class="alert-ostrzezenie">
+        <span class="ikona-ostrzezenia">⚠️</span>
+        <div class="tresc-alertu">
+          <strong>Prace serwisowe:</strong> Dzisiaj w godzinach 23:00–02:00 planowana jest przerwa techniczna węzła sieciowego.
+        </div>
+      </div>
+
+      <div class="akcje-panelu">
+        <button id="btn-zamknij-alert" type="button" class="btn-akcja">Zamknij powiadomienie</button>
+      </div>
+
+      <p id="status-systemu" class="status-tekst"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Panel administracyjny infrastruktury sieciowej</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

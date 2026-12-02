@@ -1,0 +1,9 @@
+body {
+  font-family: sans-serif;
+  padding: 20px;
+}
+.task {
+  color: #333;
+  padding: 5px;
+  border-bottom: 1px dotted #ccc;
+}

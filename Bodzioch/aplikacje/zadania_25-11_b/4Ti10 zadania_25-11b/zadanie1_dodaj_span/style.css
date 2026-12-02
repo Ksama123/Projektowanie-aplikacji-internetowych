@@ -1,0 +1,16 @@
+body {
+  font-family: sans-serif;
+  padding: 20px;
+}
+button {
+  padding: 10px;
+  margin-bottom: 20px;
+}
+#container {
+  padding: 20px;
+  border: 1px solid #ccc;
+  background: #f0f0f0;
+}
+span {
+  color: blue;
+}

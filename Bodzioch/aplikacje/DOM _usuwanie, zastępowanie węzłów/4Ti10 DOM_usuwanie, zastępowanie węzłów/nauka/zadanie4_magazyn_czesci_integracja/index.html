@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel gospodarki magazynowej podzespołów</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Magazyn główny podzespołów komputerowych i sieciowych</h1>
+  </header>
+
+  <main>
+    <section class="panel-magazynu">
+      <div class="naglowek-sekcji">
+        <h2>Ewidencja podzespołów</h2>
+        <button id="btn-wyczysc-liste" type="button" class="btn-akcja btn-czysc">Wyczyść cały spis</button>
+      </div>
+
+      <p id="licznik-czesci" class="licznik-informacja"></p>
+
+      <ul id="lista-czesci" class="lista-podzespolow">
+        <li class="pozycja-czesci">
+          <div class="dane-czesci">
+            <span class="nazwa-towaru">Pamięć RAM DDR5 32GB (2x16GB) 6000MHz</span>
+            <span class="status-odznaka status-dostepny">Dostępny w magazynie</span>
+          </div>
+          <div class="przyciski-akcji">
+            <button type="button" class="btn-maly btn-status">Przełącz status</button>
+            <button type="button" class="btn-maly btn-usun">Usuń</button>
+          </div>
+        </li>
+        <li class="pozycja-czesci">
+          <div class="dane-czesci">
+            <span class="nazwa-towaru">Dysk SSD NVMe PCIe 4.0 1TB M.2</span>
+            <span class="status-odznaka status-dostepny">Dostępny w magazynie</span>
+          </div>
+          <div class="przyciski-akcji">
+            <button type="button" class="btn-maly btn-status">Przełącz status</button>
+            <button type="button" class="btn-maly btn-usun">Usuń</button>
+          </div>
+        </li>
+        <li class="pozycja-czesci">
+          <div class="dane-czesci">
+            <span class="nazwa-towaru">Karta graficzna RTX 4070 12GB GDDR6X</span>
+            <span class="status-odznaka status-dostepny">Dostępny w magazynie</span>
+          </div>
+          <div class="przyciski-akcji">
+            <button type="button" class="btn-maly btn-status">Przełącz status</button>
+            <button type="button" class="btn-maly btn-usun">Usuń</button>
+          </div>
+        </li>
+        <li class="pozycja-czesci">
+          <div class="dane-czesci">
+            <span class="nazwa-towaru">Zasilacz modularny 750W 80 Plus Gold</span>
+            <span class="status-odznaka status-dostepny">Dostępny w magazynie</span>
+          </div>
+          <div class="przyciski-akcji">
+            <button type="button" class="btn-maly btn-status">Przełącz status</button>
+            <button type="button" class="btn-maly btn-usun">Usuń</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Hurtownia podzespołów komputerowych i teleinformatycznych</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

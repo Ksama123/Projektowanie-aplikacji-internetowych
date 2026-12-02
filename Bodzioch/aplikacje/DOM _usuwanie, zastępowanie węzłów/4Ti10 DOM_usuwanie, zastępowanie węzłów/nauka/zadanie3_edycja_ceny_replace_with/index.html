@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog nieruchomości komercyjnych</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Katalog lokali biurowych i komercyjnych</h1>
+  </header>
+
+  <main>
+    <article class="karta-lokalu">
+      <h2>Lokal biurowy A-104 (Centrum Biznesowe)</h2>
+      <p class="opis-lokalu">Powierzchnia: 85 m², klimatyzacja, światłowód, 2 miejsca parkingowe w cenie.</p>
+
+      <div class="sekcja-ceny">
+        <span class="etykieta-ceny">Miesięczny koszt najmu:</span>
+        <span id="cena-lokalu" class="wartosc-ceny">4500 PLN netto</span>
+      </div>
+
+      <div class="akcje-lokalu">
+        <button id="btn-edytuj-cene" type="button" class="btn-akcja btn-edycja">Edytuj stawkę</button>
+        <button id="btn-zatwierdz-cene" type="button" class="btn-akcja btn-zatwierdz" style="display: none;">Zatwierdź nową cenę</button>
+      </div>
+
+      <p id="komunikat-ceny" class="komunikat-sukces"></p>
+    </article>
+  </main>
+
+  <footer>
+    <p>Biuro Obrotu Nieruchomościami Komercyjnymi</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

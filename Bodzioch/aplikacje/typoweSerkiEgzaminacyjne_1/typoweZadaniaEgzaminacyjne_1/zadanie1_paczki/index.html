@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Ksawier Gilner" />
+    <title>Dwie paczki</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <p class="znak">INF.03 · zestaw 3 · zadanie 1</p>
+      <h1>Porównanie paczek</h1>
+    </header>
+    <main>
+      <form id="formularz">
+        <fieldset>
+          <legend>Paczka A</legend>
+          <label for="rozmiarA">Rozmiar</label>
+          <select id="rozmiarA">
+            <option value="">Wybierz rozmiar</option>
+            <option value="12">Mała — 12 zł</option>
+            <option value="18">Średnia — 18 zł</option>
+            <option value="27">Duża — 27 zł</option>
+          </select>
+          <label for="sztukiA">Liczba sztuk</label>
+          <input id="sztukiA" type="number" />
+          <label class="check" for="ubezpieczenieA">
+            <input id="ubezpieczenieA" type="checkbox" value="8" />
+            Ubezpieczenie
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Paczka B</legend>
+          <label for="rozmiarB">Rozmiar</label>
+          <select id="rozmiarB">
+            <option value="">Wybierz rozmiar</option>
+            <option value="12">Mała — 12 zł</option>
+            <option value="18">Średnia — 18 zł</option>
+            <option value="27">Duża — 27 zł</option>
+          </select>
+          <label for="sztukiB">Liczba sztuk</label>
+          <input id="sztukiB" type="number" />
+          <label class="check" for="ubezpieczenieB">
+            <input id="ubezpieczenieB" type="checkbox" value="8" />
+            Ubezpieczenie
+          </label>
+        </fieldset>
+        <button id="porownaj" type="button">Porównaj</button>
+      </form>
+      <p id="wynik">Tu pojawi się porównanie.</p>
+    </main>
+    <footer>
+      <p>Ksawier Gilner 4Ti</p>
+    </footer>
+  </body>
+</html>

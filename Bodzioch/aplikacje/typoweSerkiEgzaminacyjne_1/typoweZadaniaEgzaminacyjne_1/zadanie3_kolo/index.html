@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Ksawier Gilner" />
+    <title>Koło zainteresowań</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <p class="znak">INF.03 · zestaw 3 · zadanie 3</p>
+      <h1>Zgłoszenie do koła</h1>
+    </header>
+    <main>
+      <form id="formularz" novalidate>
+        <label for="imie">Imię i nazwisko</label>
+        <input id="imie" type="text" />
+        <label for="telefon">Telefon</label>
+        <input id="telefon" type="text" />
+        <label class="check" for="zgoda">
+          <input id="zgoda" type="checkbox" />
+          Zgoda na kontakt
+        </label>
+        <button id="wyslij" type="submit">Wyślij</button>
+      </form>
+      <p id="blad"></p>
+      <p id="wynik"></p>
+    </main>
+    <footer>
+      <p>Ksawier Gilner 4Ti</p>
+    </footer>
+  </body>
+</html>

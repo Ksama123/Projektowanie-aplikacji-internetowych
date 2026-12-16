@@ -39,7 +39,7 @@ function wyznaczDoplateStrefowa(nrStrefy){
 // Zastosuj 10% rabatu dla stałego klienta.
 function obliczKosztKoncowy(oplataWagowa,doplataStrefowa,stalyKlient){
     if(stalyKlient ===true){
-        return oplataWagowa+doplataStrefowa*0.9
+        return (oplataWagowa+doplataStrefowa)*0.9
     }else
         return oplataWagowa+doplataStrefowa
 }

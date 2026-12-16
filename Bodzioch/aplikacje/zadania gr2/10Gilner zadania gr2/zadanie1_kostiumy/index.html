@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Ksawier Gilner" />
+    <title>Kostiumy — wycena</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <p class="znak">INF.03 · zestaw 2 · zadanie 1</p>
+      <h1>Wypożyczalnia kostiumów</h1>
+    </header>
+    <main>
+      <form id="formularz">
+        <label for="model">Model kostiumu</label>
+        <select id="model">
+          <option value="">Wybierz kostium</option>
+          <option value="20">Baśniowy — 20 zł za dzień</option>
+          <option value="40">Historyczny — 40 zł za dzień</option>
+          <option value="50">Zwierzęcy — 50 zł za dzień</option>
+        </select>
+        <label for="dni">Liczba dni</label>
+        <input id="dni" type="number" />
+        <label class="check" for="kaucja">
+          <input id="kaucja" type="checkbox" value="20" />
+          Kaucja
+        </label>
+        <button id="oblicz" type="button">Oblicz</button>
+      </form>
+      <p id="wynik">Tu pojawi się kwota.</p>
+    </main>
+    <footer>
+      <p>Ksawier Gilner 4Ti</p>
+    </footer>
+  </body>
+</html>

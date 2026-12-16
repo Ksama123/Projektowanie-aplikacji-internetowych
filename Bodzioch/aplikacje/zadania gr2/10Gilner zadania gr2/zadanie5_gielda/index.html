@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Ksawier Gilner" />
+    <title>Giełda podręczników</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <p class="znak">INF.03 · zestaw 2 · zadanie 5</p>
+      <h1>Giełda podręczników</h1>
+    </header>
+    <main>
+      <form id="formularz">
+        <label for="maks">Cena maksymalna (zł)</label>
+        <input id="maks" type="number" />
+        <button id="pokaz" type="button">Pokaż</button>
+      </form>
+      <table>
+        <thead>
+          <tr>
+            <th>Podręcznik</th>
+            <th>Cena</th>
+          </tr>
+        </thead>
+        <tbody id="oferty">
+          <tr data-cena="35">
+            <td>Matematyka</td>
+            <td>35 zł</td>
+          </tr>
+          <tr data-cena="28">
+            <td>Język polski</td>
+            <td>28 zł</td>
+          </tr>
+          <tr data-cena="42">
+            <td>Język angielski</td>
+            <td>42 zł</td>
+          </tr>
+          <tr data-cena="31">
+            <td>Biologia</td>
+            <td>31 zł</td>
+          </tr>
+          <tr data-cena="19">
+            <td>Historia</td>
+            <td>19 zł</td>
+          </tr>
+        </tbody>
+      </table>
+      <p id="wynik">Tu pojawi się liczba pasujących podręczników.</p>
+    </main>
+    <footer>
+      <p>Ksawier Gilner 4Ti</p>
+    </footer>
+  </body>
+</html>

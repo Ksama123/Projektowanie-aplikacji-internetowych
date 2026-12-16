@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Ksawier Gilner" />
+    <title>Bufet — dodatki</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <p class="znak">INF.03 · zestaw 2 · zadanie 2</p>
+      <h1>Bufet szkolny</h1>
+    </header>
+    <main>
+      <form id="formularz">
+        <label class="check" for="herbata">
+          <input id="herbata" type="checkbox" value="4" />
+          Herbata — 4 zł
+        </label>
+        <label class="check" for="sok">
+          <input id="sok" type="checkbox" value="5" />
+          Sok — 5 zł
+        </label>
+        <label class="check" for="ciasto">
+          <input id="ciasto" type="checkbox" value="7" />
+          Ciasto — 7 zł
+        </label>
+        <label class="check" for="kanapka">
+          <input id="kanapka" type="checkbox" value="9" />
+          Kanapka — 9 zł
+        </label>
+        <button id="oblicz" type="button">Oblicz</button>
+      </form>
+      <p id="blad"></p>
+      <p id="wynik"></p>
+    </main>
+    <footer>
+      <p>Ksawier Gilner 4Ti</p>
+    </footer>
+  </body>
+</html>

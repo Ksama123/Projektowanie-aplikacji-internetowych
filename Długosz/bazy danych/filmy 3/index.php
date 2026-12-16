@@ -37,12 +37,9 @@ require "./connect.php";
         echo "<th>Kraj produkcji</th>\n";
         echo "<th>Gatunek</th>\n";
         echo "<th>Cena</th>\n";
-        echo "<th><input type=\"submit\" name=\"dodaj\" value=\"+\">\n <input type=\"submit\" name=\"odejmij\" value=\"-\"> <input type=\"submit\" name=\"wszystko\" value=\"Zaznacz Wszystko\"><input type=\"submit\" name=\"nic\" value=\"Odznacz wszystko\"></th>\n";
+        echo "<th><input type=\"submit\" name=\"dodaj\" value=\"+\">\n <input type=\"submit\" name=\"odejmij\" value=\"-\"><br> <input type=\"submit\" name=\"wszystko\" value=\"Zaznacz Wszystko\"><br><input type=\"submit\" name=\"nic\" value=\"Odznacz wszystko\"></th>\n";
         // echo "<th><input type=\"submit\" name=\"odejmij\" value=\"-\"></th>\n";
         echo "</tr>\n";
-        if(isset($_POST['wszystko'])){
-            
-        }
         $i = 1;
         while($row = mysqli_fetch_assoc($result)){
             echo "<tr>\n<td>$i</td>\n<td>{$row['Tytul']}</td>\n<td>{$row['Kraj_produkcji']}</td>\n<td>{$row['Gatunek']}</td>\n<td>".number_format($row['Cena_w_zl'], 2)."</td>\n";

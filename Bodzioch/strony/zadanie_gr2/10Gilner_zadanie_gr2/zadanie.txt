@@ -1,0 +1,131 @@
+Wariant TRENINGOWY (pełne podpowiedzi HTML/CSS).
+Przed egzaminem użyj: zadanie-egzamin.txt
+
+Przykładowe etapy pracy wysyłane do repozytorium (kolejność dowolna):
+1) struktura katalogów
+2) przygotowany obrazek
+3) informacje w głowie pliku html (autor, tytuł, strona kodowa itp.)
+4) nagłówek strony (struktura HTML)
+5) panel boczny — cennik i zdjęcie (struktura HTML)
+6) główny blok — formularz komponowania bukietu (struktura HTML)
+7) główny blok — lista bukietu i podsumowanie (struktura HTML)
+8) stopka dokumentu (struktura HTML)
+9) CSS struktury dokumentu (układ głównych elementów)
+10) CSS nagłówka
+11) CSS panelu bocznego
+12) CSS bloku głównego i formularza
+13) CSS listy bukietu i podsumowania
+14) CSS stopki
+15) skrypt JS
+
+Przygotuj odpowiednio zdjęcie, które wykorzystasz w pracy:
+1. kwiaty.jpg
+    - przeskaluj obraz tak, by jego szerokość wynosiła 280 px (zachowaj proporcje)
+    - przekształć go na obraz w odcieniach szarości
+    - nadaj nazwę kwiaty_m.jpg gotowemu plikowi i umieść go w katalogu img
+
+Przygotuj witrynę internetową jak na zrzutach.
+Witryna składa się z jednej strony: index.html
+Style zawarte są w pliku main.css w katalogu css, skrypt JS w pliku main.js w katalogu js.
+Strona powinna zawierać informacje o autorze, tytule strony oraz dołączonych plikach ze stylami i skryptami.
+
+HTML
+
+Zawartość strony umieść w kontenerze.
+Strona składa się z 4 głównych sekcji (użyj odpowiednich elementów HTML5): header, aside, main, footer.
+
+W nagłówku pierwszego stopnia umieść tytuł: "Kwiaciarnia Flora" (zachowaj wielkość liter w pliku HTML!!!)
+
+W panelu bocznym (aside — po lewej stronie) umieść:
+- nagłówek trzeciego stopnia: "Cennik kwiatów"
+- listę punktowaną z pozycjami:
+    Tulipan — 6 zł
+    Róża — 9 zł
+    Lilia — 14 zł
+- w odpowiednim elemencie obraz kwiaty_m.jpg z tekstem alternatywnym: bukiet świeżych kwiatów
+
+W części głównej (main — po prawej stronie) umieść:
+- nagłówek drugiego stopnia: "Skomponuj bukiet"
+- formularz (nie wysyła danych na serwer) z polami:
+    Lista rozwijana "Kwiat:" (id kwiat) z opcjami:
+        Tulipan 6 zł (wartość 6)
+        Róża 9 zł (wartość 9)
+        Lilia 14 zł (wartość 14)
+    Etykieta "Liczba sztuk:" i pole liczbowe (type number, id sztuki, min 1, max 15, wartość 1)
+    Przycisk type="button" o treści "Dodaj do bukietu" i id dodajKwiat
+- nagłówek drugiego stopnia: "Twój bukiet"
+- pustą listę nieuporządkowaną o id bukiet
+- akapit: tekst "Razem: " oraz span o id koszt (początkowo może być pusty lub "0.00 zł")
+
+W stopce w akapicie umieść Twoje imię, nazwisko i klasę.
+
+Każdy element listy #bukiet tworzony w JavaScript ma zawierać:
+informację o wybranym kwiecie, liczbie sztuk i cenie pozycji oraz przycisk "Usuń".
+
+CSS
+
+Wykorzystując znane ci sposoby rozmieść elementy jak na zrzutach.
+Kolory użyte w dokumencie:
+hsl(145, 45%, 24%)
+hsl(135, 30%, 95%)
+hsl(340, 65%, 38%)
+
+Zmień czcionkę w dokumencie na bezszeryfową (Verdana, Tahoma, Arial lub dowolna bezszeryfowa).
+
+Kontener ma szerokość nie większą niż 980px i jest wyśrodkowany w oknie przeglądarki.
+
+Nagłówek strony (header):
+- wysokość 100px
+- margines górny i dolny 1em
+- obramowanie dolne: linia ciągła 2px w kolorze hsl(145, 45%, 24%)
+- tytuł wyśrodkowany, kolor hsl(145, 45%, 24%), kapitaliki, odległość między wyrazami 0.25em
+
+Tekst "Flora" w tytule:
+- wielkie litery
+- rozmiar czcionki o 30% większy od podstawowej
+- odstępy między literami 0.25em wielkości czcionki
+
+Aside i main — obok siebie (aside po lewej, main po prawej):
+- aside: szerokość 32%, main: szerokość 64%
+- tło hsl(135, 30%, 95%)
+- wewnętrzny margines 1em i zaokrąglenie narożników 0.8em
+- cień rozmyty 6px w kolorze hsl(145, 45%, 24%)
+
+Panel boczny (aside):
+- lista cennika z kwadratowymi punktorami (square)
+- obraz w aside: szerokość 100% elementu, maksymalnie 280px, wyśrodkowany, zaokrąglenie 0.5em
+
+Formularz:
+- etykiety ułożone jedna pod drugą, z marginesem górnym i dolnym 0.4em
+- przycisk Dodaj do bukietu: tło hsl(145, 45%, 24%), jasny tekst, bez obramowania,
+  margines wewnętrzny 0.5em 0.9em, zaokrąglenie 0.5em
+
+Lista #bukiet:
+- bez punktorów
+- element li: margines dolny 0.4em, dolne obramowanie 1px solid hsl(145, 45%, 24%)
+- przycisk Usuń: opływany do prawej, tło hsl(145, 45%, 24%), jasna czcionka, padding 0.3em 0.6em
+
+Element #koszt:
+- kolor hsl(340, 65%, 38%)
+- rozmiar czcionki 150% czcionki bazowej
+- czcionka pogrubiona
+
+Stopka:
+- wysokość 75px
+- obramowanie góra 2px solid hsl(145, 45%, 24%), zaokrąglenie 0.8em
+- tekst wyśrodkowany w pionie i poziomie
+- imię i nazwisko w span (bez klasy): pogrubione, kolor hsl(340, 65%, 38%), letter-spacing 0.25em
+
+RESZTA FORMATOWANIA ZGODNA ZE ZRZUTAMI EKRANU DOŁĄCZONYMI DO ZADANIA
+
+SKRYPT
+Wykonany w języku JavaScript.
+Po kliknięciu przycisku "Dodaj do bukietu" strona NIE JEST przeładowywana.
+Odczytaj wybrany kwiat z listy rozwijanej (nazwa z tekstu opcji, cena z atrybutu value)
+oraz liczbę sztuk z pola liczbowego.
+Jeśli liczba sztuk jest mniejsza niż 1 lub większa niż 15, w elemencie #koszt wpisz: "Niepoprawna liczba sztuk"
+i nie dodawaj pozycji do listy.
+W przeciwnym razie utwórz element li, umieść w nim opis pozycji (np. "Tulipan × 3 szt. — 18.00 zł") i przycisk "Usuń".
+Kliknięcie "Usuń" usuwa daną pozycję i przelicza łączny koszt.
+Łączny koszt wszystkich pozycji wyświetlany w #koszt, zaokrąglony do 2 miejsc po przecinku, z tekstem zł
+(np. 18.00 zł). Gdy brak pozycji — wyświetl 0.00 zł.

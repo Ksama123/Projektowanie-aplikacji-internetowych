@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Ksawier Gilner" />
+    <title>Kwiaciarnia Flora</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Kwiaciarnia <span>Flora</span></h1>
+      </header>
+      <aside>
+        <!-- <p>Cennik kwiatów, obraz kwiaty_m.jpg</p> -->
+        <h3>Cennik kwiatów</h3>
+        <ul>
+          <li>Tulipan - 6 zł</li>
+          <li>Róża - 9 zł</li>
+          <li>Lilia - 14 zł</li>
+          <img src="../pliki/kwiaty_m.jpg" alt="bukiet świeżych kwiatów">
+        </ul>
+      </aside>
+      <main>
+        <!-- <p>Formularz bukietu, lista #bukiet, koszt #koszt</p> -->
+        <h2>Skomponuj bukiet</h2>
+        <form action="#">
+          <label for="kwiat">Kwiat: </label>
+          <select name="kwiat" id="kwiat">
+            <option value="6">Tulipan 6 zł</option>
+            <option value="9">Róża 9 zł</option>
+            <option value="14">Lilia 14 zł</option>
+          </select>
+          <label for="sztuki">Liczba sztuk: </label>
+          <input type="number" name="sztuki" id="sztuki" min="1" max="15" value="1">
+          <button id="dodajKwiat">Dodaj do bukietu</button>
+          <h2>Twój bukiet</h2>
+          <ul id="bukiet"></ul>
+          <p>Razem: <span id="koszt"></span></p>
+        </form>
+      </main>
+      <footer>
+        <p>Ksawier Gilner 4Ti</p>
+      </footer>
+    </div>
+  </body>
+</html>

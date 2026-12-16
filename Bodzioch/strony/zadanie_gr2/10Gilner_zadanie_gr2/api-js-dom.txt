@@ -1,0 +1,15 @@
+JavaScript — zakres zadania (standard)
+
+document.querySelector('#dodajKwiat')
+document.querySelector('#kwiat')
+document.querySelector('#sztuki')
+document.querySelector('#bukiet')
+document.querySelector('#koszt')
+
+document.createElement('li')
+element.appendChild(przycisk)
+element.remove() lub parent.removeChild(li)
+
+parseInt(), parseFloat(), toFixed(2)
+element.onclick = function() { ... }
+addEventListener('click', ...)

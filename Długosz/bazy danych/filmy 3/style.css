@@ -4,7 +4,7 @@ table{
 tr, td, th{
     border: 2px solid black;
     padding: 0.5rem;
-    font-weight: 1;
+    /* font-weight: 10; */
 }
 td{
     text-align: center;
